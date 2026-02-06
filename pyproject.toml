@@ -1,0 +1,12 @@
+[project]
+name = "vsock-notification-proxy"
+version = "0.1.0"
+description = "A simple proxy to forward desktop notifications over vsock to the host D-Bus"
+readme = "README.md"
+requires-python = ">=3.6"
+dependencies = [
+    "dbus-next>=0.2.3",
+]
+
+[project.scripts]
+vsock-notification-proxy = "vsock_notification_proxy:run"
