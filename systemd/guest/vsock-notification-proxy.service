@@ -1,0 +1,11 @@
+[Unit]
+Description=Desktop notification proxy
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.Notifications
+ExecStart=/path/to/notifications/notification-proxy 3333
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

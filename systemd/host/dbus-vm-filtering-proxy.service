@@ -1,0 +1,8 @@
+[Unit]
+Description=Filtering D-Bus proxy to expose limited endpoints to VMs
+After=dbus.socket
+Requires=dbus.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/xdg-dbus-proxy unix:path=%t/bus %t/vm-bus --filter --call=org.freedesktop.Notifications.*=* --call=org.freedesktop.portal.Desktop.*=*

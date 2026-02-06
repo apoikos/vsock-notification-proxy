@@ -1,0 +1,8 @@
+[Unit]
+Description=Proxy dbus session bus to vsock for VMs
+Requires=dbus-vm-filtering-proxy.service
+After=dbus-vm-filtering-proxy.service
+
+[Service]
+Type=notify
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd %t/vm-bus
